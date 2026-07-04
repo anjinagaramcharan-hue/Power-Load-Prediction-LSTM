@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}General Report | Power Prediction{% endblock %}
+
+{% block extra_css %}
+<style>
+    .report-container {
+        padding-top: 120px;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-bottom: 50px;
+    }
+    .report-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        padding: 40px;
+        border-radius: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .report-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+    .table-responsive {
+        margin-top: 20px;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    .table-dark {
+        background: rgba(0, 0, 0, 0.3) !important;
+        margin-bottom: 0;
+    }
+    .table-dark th {
+        background: rgba(0, 242, 255, 0.2);
+        color: var(--primary);
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .table-dark td {
+        border-color: rgba(255, 255, 255, 0.05);
+        color: rgba(255, 255, 255, 0.8);
+        padding: 15px;
+        vertical-align: middle;
+    }
+    .btn-download {
+        background: var(--primary);
+        color: #fff;
+        padding: 12px 25px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .btn-download:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(255, 57, 127, 0.4);
+        color: #fff;
+    }
+    .predict-val {
+        color: #ffeb3b;
+        font-weight: 800;
+    }
+</style>
+{% endblock %}
+
+{% block contents %}
+<div class="report-container">
+    <div class="report-card">
+        <div class="report-header">
+            <h2 style="color:#fff; margin:0; font-weight:800;">Prediction <span style="color:var(--primary)">History Report</span></h2>
+            <a href="{% url 'ExportReportCSV' %}" class="btn-download">
+                <i class="fa fa-download"></i> Download CSV Report
+            </a>
+        </div>
+
+        {% if history %}
+        <div class="table-responsive">
+            <table class="table table-dark table-hover">
+                <thead>
+                    <tr>
+                        <th>Prediction Time</th>
+                        <th>Target Date</th>
+                        <th>Hour</th>
+                        <th>Temp (°C)</th>
+                        <th>Predicted Load (kW)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in history %}
+                    <tr>
+                        <td>{{ item.prediction_time|date:"Y-m-d H:i" }}</td>
+                        <td>{{ item.year }}-{{ item.month }}-{{ item.day }}</td>
+                        <td>{{ item.hour }}:00</td>
+                        <td>{{ item.temperature }}</td>
+                        <td class="predict-val">{{ item.predicted_load|floatformat:3 }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div style="text-align:center; padding:100px 0;">
+            <i class="fa fa-folder-open" style="font-size:4rem; color:rgba(255,255,255,0.1); margin-bottom:20px;"></i>
+            <p style="color:rgba(255,255,255,0.4);">No prediction history found. Start predicting to see results here.</p>
+            <a href="{% url 'prediction' %}" class="btn-download" style="margin-top:20px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2);"> Go to Prediction</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

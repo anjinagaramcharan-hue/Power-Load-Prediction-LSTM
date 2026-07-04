@@ -1,0 +1,235 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Smart Grid Power Prediction{% endblock %}</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+    <style>
+        /* Global Navigation styling */
+        .navbar {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        /* Navbar enhancements */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn-back-global {
+            color: #fff;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-back-global:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+
+        .standard-menu {
+            position: relative;
+            display: inline-block;
+        }
+
+        .menu-btn {
+            background: none;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .menu-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .menu-dropdown {
+            position: absolute;
+            top: 45px;
+            right: 0;
+            background: #fff;
+            min-width: 220px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1002;
+        }
+
+        .menu-dropdown a {
+            padding: 12px 20px;
+            color: #333;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .menu-dropdown a:hover {
+            background: #f8f9fa;
+            color: var(--primary);
+        }
+
+        .menu-dropdown a:last-child {
+            border-bottom: none;
+        }
+
+        .standard-menu:hover .menu-dropdown {
+            display: flex;
+        }
+
+        /* Messages styling */
+        .messages {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 1001;
+            width: 300px;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            color: #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .message.success {
+            background: #4caf50;
+        }
+
+        .message.error {
+            background: #f44336;
+        }
+
+        .message.info {
+            background: #2196f3;
+        }
+
+        .message.warning {
+            background: #ff9800;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div style="display:flex; align-items:center; gap:20px;">
+            <a href="javascript:history.back()" class="btn-back-global">
+                <i class="fa fa-arrow-left"></i> Back
+            </a>
+            <a href="{% url 'index' %}" class="navbar-brand">POWER <span style="color:var(--primary)">LOAD</span>
+                PREDICTION</a>
+        </div>
+
+        <div class="nav-links">
+            <a href="{% url 'index' %}" title="Home Page"><i class="fa fa-home"></i> Home</a>
+            {% if request.session.id or user.is_authenticated %}
+            <div class="standard-menu">
+                <button class="menu-btn"><i class="fa fa-bars"></i> Features</button>
+                <div class="menu-dropdown">
+                    {% if request.session.loginid == 'admin' or user.is_staff %}
+                    <a href="{% url 'AdminHome' %}"><i class="fa fa-chart-line"></i> Admin Dashboard</a>
+                    <a href="{% url 'RegisterUsersView' %}"><i class="fa fa-users"></i> Account Management</a>
+                    <a href="{% url 'ViewLoginHistory' %}"><i class="fa fa-history"></i> Login History</a>
+                    {% else %}
+                    <a href="{% url 'UserHome' %}"><i class="fa fa-user-circle"></i> User Profile</a>
+                    <a href="{% url 'prediction' %}"><i class="fa fa-bolt"></i> Power Load Prediction</a>
+                    <a href="{% url 'GeneralReport' %}"><i class="fa fa-file-invoice"></i> General Report</a>
+                    <a href="{% url 'DatasetView' %}"><i class="fa fa-database"></i> View Dataset</a>
+                    <a href="{% url 'Training' %}"><i class="fa fa-brain"></i> Model Training</a>
+                    {% endif %}
+                    <a href="{% url 'Logout' %}" style="color:#d32f2f;"><i class="fa fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+            {% else %}
+            <a href="{% url 'UserLogin' %}"><i class="fa fa-user"></i> Login</a>
+            <a href="{% url 'UserRegister' %}"><i class="fa fa-user-plus"></i> Register</a>
+            <a href="{% url 'AdminLogin' %}"><i class="fa fa-lock"></i> Admin</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="message {{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <main class="content">
+        {% block contents %}
+        {% endblock %}
+    </main>
+
+    {% block extra_js %}{% endblock %}
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+</body>
+
+</html>

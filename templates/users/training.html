@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Model Comparison | Power Prediction{% endblock %}
+
+{% block extra_css %}
+<style>
+    .comparison-container {
+        padding-top: 120px;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+    .card-header {
+        background: var(--bg-gradient);
+        padding: 30px;
+        border-radius: 30px 30px 0 0;
+        text-align: center;
+        color: #fff;
+    }
+    .card-body {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 40px;
+        border-radius: 0 0 30px 30px;
+        color: #333;
+    }
+    .table-custom {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+    .table-custom th {
+        background: #f8f9fa;
+        padding: 15px;
+        text-align: left;
+        border-bottom: 2px solid #dee2e6;
+        color: #444;
+        font-weight: 700;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .table-custom td {
+        padding: 15px;
+        border-bottom: 1px solid #eee;
+        font-size: 1rem;
+    }
+    .best-algo {
+        background: #e8f5e9 !important;
+        font-weight: 700;
+        color: #2e7d32;
+    }
+    .badge-best {
+        background: #2e7d32;
+        color: #fff;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        margin-left: 10px;
+    }
+    .summary-box {
+        margin-top: 40px;
+        background: #f0f4f8;
+        padding: 30px;
+        border-radius: 20px;
+        border-left: 5px solid var(--primary);
+    }
+    .summary-box h4 { margin:0 0 10px 0; font-weight:800; color:var(--primary); }
+</style>
+{% endblock %}
+
+{% block contents %}
+<div class="comparison-container">
+    <div class="card-header">
+        <h2 style="margin:0; font-weight:800; font-size:2.5rem;">ALGORITHM EVALUATION</h2>
+        <p style="margin:0; opacity:0.8;">Performance Metrics for Household Power Load Forecasting</p>
+    </div>
+    <div class="card-body">
+        <table class="table-custom">
+            <thead>
+                <tr>
+                    <th>Algorithm</th>
+                    <th>RMSE ↓</th>
+                    <th>MAPE ↓</th>
+                    <th>R² ↑</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in metrics %}
+                <tr {% if row.is_best %}class="best-algo"{% endif %}>
+                    <td>
+                        {{ row.Algorithm }}
+                        {% if row.is_best %}
+                        <span class="badge-best">Champion</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ row.RMSE }}</td>
+                    <td>{{ row.MAPE }}</td>
+                    <td>{{ row.R2 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div style="margin-top:50px; position: relative; height:350px;">
+            <canvas id="performanceChart"></canvas>
+        </div>
+
+        <div class="summary-box">
+             <h4>Executive Summary</h4>
+             <p>Our research demonstrates that <strong>Long Short-Term Memory (LSTM)</strong> networks significantly outperform traditional Machine Learning algorithms in smart grid scenarios. The temporal dependency capturing nature of LSTM allows it to reach an R² score of <strong>0.909</strong>, marking a substantial leap over Random Forest and Support Vector Regression.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        
+        const labels = [{% for row in metrics %}"{{ row.Algorithm }}",{% endfor %}];
+        const r2Data = [{% for row in metrics %}{{ row.R2 }},{% endfor %}];
+        
+        const myChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'R² Score (Higher is better)',
+                    data: r2Data,
+                    backgroundColor: [
+                        'rgba(156, 39, 176, 0.2)',
+                        'rgba(33, 150, 243, 0.2)',
+                        'rgba(76, 175, 80, 0.2)'
+                    ],
+                    borderColor: [
+                        'rgba(156, 39, 176, 1)',
+                        'rgba(33, 150, 243, 1)',
+                        'rgba(76, 175, 80, 1)'
+                    ],
+                    borderWidth: 2,
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 1.0,
+                        grid: { display: false }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

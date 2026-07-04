@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login Audits | Power Prediction Admin{% endblock %}
+
+{% block extra_css %}
+<style>
+    .audit-wrapper {
+        padding-top: 120px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    .audit-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 30px;
+        padding: 40px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        color: #333;
+    }
+</style>
+{% endblock %}
+
+{% block contents %}
+<div class="audit-wrapper">
+    <div class="audit-card">
+        <h2 style="font-weight:800; font-size:2rem; margin-bottom:30px;">Access Governance Logs</h2>
+        <table class="table table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>User ID</th>
+                    <th>Email Reference</th>
+                    <th>Security IP</th>
+                    <th>Timestamp</th>
+                    <th>Event Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in history %}
+                <tr>
+                    <td><strong>{{ log.user.username }}</strong></td>
+                    <td>{{ log.user.email }}</td>
+                    <td><code>{{ log.ip_address }}</code></td>
+                    <td>{{ log.login_time|date:"Y-m-d H:i:s" }}</td>
+                    <td>
+                        <span style="color:#2e7d32; font-weight:700;"><i class="fa fa-shield-check"></i> Verified Success</span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Databases
+db.sqlite3
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Django media files (except the CSV dataset)
+media/*
+!media/PDB_Load_History.csv
+
+# OS files
+Thumbs.db
+db.sqlite3-journal
+desktop.ini

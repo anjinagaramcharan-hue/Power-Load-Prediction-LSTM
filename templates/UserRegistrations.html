@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}User Registration | Power Prediction{% endblock %}
+
+{% block extra_css %}
+<style>
+    .auth-container {
+        width: 1000px; /* Slightly wider for the registration form */
+        height: auto;
+        min-height: 600px;
+        padding-bottom: 30px;
+    }
+    .auth-sidebar { flex: 0.8; }
+    .auth-form-section { flex: 1.5; padding: 40px 60px; }
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+    .form-group-full { grid-column: span 2; }
+    .liquid-shape-3 {
+        position: absolute;
+        top: 40%;
+        left: -15%;
+        width: 250px;
+        height: 250px;
+        background: linear-gradient(135deg, #FF397F, #FF9800);
+        border-radius: 50% 50% 20% 80%;
+        z-index: -1;
+        animation: morph 9s ease-in-out infinite alternate;
+    }
+</style>
+{% endblock %}
+
+{% block contents %}
+<div class="auth-container" style="margin-top:100px;">
+    <div class="auth-sidebar">
+        <div class="liquid-shape-1"></div>
+        <div class="liquid-shape-3"></div>
+        <div style="position:relative; z-index:2; text-align:center;">
+             <h1 style="color:var(--primary); font-size:3rem; font-weight:900; margin:0;">JOIN</h1>
+             <h2 style="color:#333; font-size:2rem; font-weight:700; margin-top:-5px;">US</h2>
+             <p style="color:#666; margin-top:10px; padding:0 20px;">Unlock the power of predictive energy management in smart grids.</p>
+        </div>
+    </div>
+    <div class="auth-form-section">
+        <h2 style="margin-bottom:20px;">Create Account</h2>
+        <form action="{% url 'UserRegisterActions' %}" method="post">
+            {% csrf_token %}
+            <div class="form-grid">
+                <div class="form-group">
+                    <i class="fa fa-user"></i>
+                    <input type="text" name="loginid" placeholder="Username" required>
+                </div>
+                <div class="form-group">
+                    <i class="fa fa-envelope"></i>
+                    <input type="email" name="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <i class="fa fa-lock"></i>
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                <div class="form-group">
+                    <i class="fa fa-check-double"></i>
+                    <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+                </div>
+                <div class="form-group-full">
+                    <button type="submit" class="btn-login" style="margin:20px 0 0 0; width:100%;">Register Account</button>
+                </div>
+            </div>
+            
+            <div class="auth-links" style="margin-top:20px;">
+                <span style="color:#888">Already have an account?</span> 
+                <a href="{% url 'UserLogin' %}">Login instead &rarr;</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

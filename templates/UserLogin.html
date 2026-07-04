@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}User Login | Power Prediction{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Specific adjustments for the login layout from the image */
+    .content {
+        margin-top: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        width: 100%;
+        padding-top: 80px; /* Offset for navbar */
+    }
+</style>
+{% endblock %}
+
+{% block contents %}
+<div class="auth-container">
+    <div class="auth-sidebar">
+        <!-- Liquid Shapes -->
+        <div class="liquid-shape-1"></div>
+        <div class="liquid-shape-2"></div>
+        
+        <!-- Welcome Message / Branding on the sidebar side as per the image -->
+        <div style="position:relative; z-index:2; text-align:center;">
+             <h1 style="color:var(--primary); font-size:3.5rem; font-weight:900; margin:0; line-height:1;">SMART</h1>
+             <h2 style="color:#333; font-size:2.5rem; font-weight:700; margin-top:-5px;">GRID</h2>
+             <p style="color:#666; margin-top:10px; font-weight:500;">Predicting Tomorrow's Energy Today</p>
+        </div>
+    </div>
+    <div class="auth-form-section">
+        <h2>User Login</h2>
+        <form action="{% url 'UserLoginCheck' %}" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <i class="fa fa-user"></i>
+                <input type="text" name="loginid" placeholder="Username / Email" required>
+            </div>
+            <div class="form-group">
+                <i class="fa fa-lock"></i>
+                <input type="password" name="pswd" placeholder="Password" required>
+            </div>
+            <button type="submit" class="btn-login">Login</button>
+            
+            <div class="auth-links">
+                <a href="#">Forgot Username Password?</a>
+            </div>
+            
+            <div class="auth-links" style="margin-top:40px;">
+                <span style="color:#888">Don't have an account?</span> 
+                <a href="{% url 'UserRegister' %}">Create Your Account &rarr;</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

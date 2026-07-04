@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Edit Profile | Power Prediction{% endblock %}
+
+{% block extra_css %}
+<style>
+    .profile-wrapper {
+        padding-top: 120px;
+        max-width: 600px;
+        margin: 0 auto;
+        padding-bottom: 50px;
+    }
+    .profile-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 30px;
+        padding: 40px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        text-align: center;
+    }
+    .profile-form {
+        text-align: left;
+        margin-top: 30px;
+    }
+    .form-group {
+        margin-bottom: 20px;
+        position: relative;
+    }
+    .form-group i {
+        position: absolute;
+        left: 15px;
+        top: 15px;
+        color: #9C27B0;
+    }
+    .form-group input {
+        width: 100%;
+        padding: 12px 15px 12px 45px;
+        border-radius: 12px;
+        border: 2px solid #eee;
+        font-size: 1rem;
+        outline: none;
+        transition: 0.3s;
+    }
+    .form-group input:focus {
+        border-color: #9C27B0;
+        background: #fff;
+    }
+</style>
+{% endblock %}
+
+{% block contents %}
+<div class="profile-wrapper">
+    <div class="profile-card">
+        <h2 style="font-weight:900; color:#333; margin:0;">Edit Account Name</h2>
+        <p style="color:#666; margin-bottom:10px;">Update your standard display identity.</p>
+        
+        <form action="{% url 'UserProfileEdit' %}" method="post" class="profile-form">
+            {% csrf_token %}
+            <div class="form-group">
+                <i class="fa fa-user-circle"></i>
+                <input type="text" name="name" value="{{ profile.name }}" placeholder="Display Name" required>
+            </div>
+            
+            <div style="margin-top:30px;">
+                <button type="submit" class="btn" style="background:#9C27B0; color:white; width:100%; padding:15px; border-radius:15px; font-weight:700; font-size:1.1rem; border:none; cursor:pointer;">Update Identity</button>
+            </div>
+            <div style="text-align:center; margin-top:20px;">
+                <a href="{% url 'UserHome' %}" style="color:#666; text-decoration:none; font-weight:600;">Cancel and Return</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

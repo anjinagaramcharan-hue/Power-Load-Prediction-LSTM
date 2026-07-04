@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Add Profile | Power Prediction Admin{% endblock %}
+
+{% block extra_css %}
+<style>
+    .add-wrapper {
+        padding-top: 120px;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    .form-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 30px;
+        padding: 50px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        color: #333;
+    }
+    .form-group { margin-bottom: 25px; }
+    .form-label { font-weight: 700; margin-bottom: 10px; display: block; }
+    .input-control {
+        width: 100%;
+        padding: 15px;
+        border-radius: 12px;
+        border: 2px solid #eee;
+        outline: none;
+        font-size: 1rem;
+        transition: 0.3s;
+    }
+    .input-control:focus { border-color: var(--primary); background: #f8f9fa; }
+</style>
+{% endblock %}
+
+{% block contents %}
+<div class="add-wrapper">
+    <div class="form-card">
+        <h2 style="font-weight:800; font-size:2.5rem; margin-bottom:30px; text-align:center;">Provision <span style="color:var(--primary)">Account</span></h2>
+        <form action="{% url 'AddUserByAdmin' %}" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label class="form-label">Full Profile Name</label>
+                <input type="text" name="name" class="input-control" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">System Username</label>
+                <input type="text" name="loginid" class="input-control" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email Access</label>
+                <input type="email" name="email" class="input-control" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Security Password</label>
+                <input type="password" name="password" class="input-control" placeholder="Minimum 8 characters" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Governance Role</label>
+                <select name="role" class="input-control">
+                    <option value="user">Standard User</option>
+                    <option value="admin">Administrator</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn" style="background:#2e7d32; color:white; width:100%; border-radius:15px; font-weight:800; padding:18px; margin-top:20px; font-size:1.1rem; border:none; cursor:pointer;">Authorize New Profile</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

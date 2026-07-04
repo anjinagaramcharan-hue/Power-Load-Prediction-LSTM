@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Smart Grid Power Prediction using LSTM{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding-top: 80px;
+    }
+    .hero h1 {
+        font-size: 4.5rem;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 20px;
+        line-height: 1.1;
+        letter-spacing: -2px;
+    }
+    .hero span {
+        background: linear-gradient(to right, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+    }
+    .hero p {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.8);
+        max-width: 700px;
+        margin-bottom: 40px;
+        line-height: 1.6;
+    }
+    .cta-buttons {
+        display: flex;
+        gap: 20px;
+    }
+    .btn {
+        padding: 15px 35px;
+        border-radius: 40px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1rem;
+        transition: all 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .btn-primary {
+        background: var(--primary);
+        color: #fff;
+        box-shadow: 0 10px 20px rgba(255, 57, 127, 0.3);
+    }
+    .btn-outline {
+        border: 2px solid #fff;
+        color: #fff;
+    }
+    .btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    }
+    .stats-container {
+        display: flex;
+        gap: 50px;
+        margin-top: 80px;
+    }
+    .stat-item h3 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin: 0;
+    }
+    .stat-item p {
+        margin: 0;
+        font-size: 0.9rem;
+        opacity: 0.7;
+    }
+</style>
+{% endblock %}
+
+{% block contents %}
+<div class="hero">
+    <h1>Enhancing <span>Power Prediction</span><br>with LSTM Models</h1>
+    <p>Leveraging deep learning to optimize energy distribution and predict household power loads with unprecedented accuracy in modern smart grids.</p>
+    
+    <div class="cta-buttons">
+        <a href="{% url 'UserLogin' %}" class="btn btn-primary">Get Started</a>
+        <a href="#features" class="btn btn-outline">Learn More</a>
+    </div>
+
+    <div class="stats-container">
+        <div class="stat-item">
+            <h3>90.9%</h3>
+            <p>Accuracy (R²)</p>
+        </div>
+        <div class="stat-item">
+            <h3>1.40</h3>
+            <p>Lowest RMSE</p>
+        </div>
+        <div class="stat-item">
+            <h3>0.03%</h3>
+            <p>MAPE Rate</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

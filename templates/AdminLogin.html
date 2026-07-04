@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admin Login | Power Prediction{% endblock %}
+
+{% block extra_css %}
+<style>
+    .content {
+        margin-top: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        width: 100%;
+        padding-top: 80px;
+    }
+    .auth-container { border-top: 5px solid #9C27B0; }
+</style>
+{% endblock %}
+
+{% block contents %}
+<div class="auth-container">
+    <div class="auth-sidebar" style="background: #f8f9fa;">
+        <div class="liquid-shape-1" style="background: linear-gradient(135deg, #9C27B0, #3F51B5);"></div>
+        <div class="liquid-shape-2" style="background: linear-gradient(135deg, #3F51B5, #00BCD4);"></div>
+        
+        <div style="position:relative; z-index:2; text-align:center;">
+             <h1 style="color:#9C27B0; font-size:3.5rem; font-weight:900; margin:0; line-height:1;">ADMIN</h1>
+             <h2 style="color:#333; font-size:2.5rem; font-weight:700; margin-top:-5px;">PORTAL</h2>
+             <p style="color:#666; margin-top:10px; font-weight:500;">Secure Infrastructure Control</p>
+        </div>
+    </div>
+    <div class="auth-form-section">
+        <h2>Administrator Access</h2>
+        <form action="{% url 'AdminLoginCheck' %}" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <i class="fa fa-user-shield"></i>
+                <input type="text" name="loginid" placeholder="Admin Username" required>
+            </div>
+            <div class="form-group">
+                <i class="fa fa-key"></i>
+                <input type="password" name="pswd" placeholder="Admin Password" required>
+            </div>
+            <button type="submit" class="btn-login" style="background: linear-gradient(to right, #9C27B0, #3F51B5);">Authorize Access</button>
+            
+            <div class="auth-links" style="margin-top:40px;">
+                <span style="color:#888">Return to </span> 
+                <a href="{% url 'index' %}">Public Portal</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
